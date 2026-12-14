@@ -26,7 +26,7 @@ module "terraform-libvirt-ubuntu" {
   node_name  = "ubuntu"
   node_count = 3
   base_image = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img"
-  
+
   node_vol_disk_size = 5368709120
 
 }
@@ -39,4 +39,5 @@ creates ubuntu0, ubuntu1, ubunut2 based on the Ubuntu image at
 hostname in generated on apply as we require the index for the unique hostname.
 
 if node_domain is set then $node_name$index.$node_domain 
+
 if node_domain is not specified then it is just $node_name$index
