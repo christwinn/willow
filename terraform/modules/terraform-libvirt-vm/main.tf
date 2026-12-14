@@ -6,8 +6,8 @@
 # i.e base-ubuntu for nodes ubuntu0, ubuntu1... 
 #     base-rhel   for nodes rhel0, rhel1
 resource "libvirt_volume" "node_base" {
-  name   = "base-${var.node_name}"
-  pool   = var.base_image_pool
+  name = "base-${var.node_name}"
+  pool = var.base_image_pool
   target = {
     format = {
       type = var.base_image_type
@@ -23,9 +23,9 @@ resource "libvirt_volume" "node_base" {
 
 # Create boot disk for each vm (uses base image as backing store)
 resource "libvirt_volume" "vol_disk" {
-  count  = var.node_count
-  name   = "${var.node_name}${count.index}-disk.qcow2"
-  pool   = "default"
+  count = var.node_count
+  name  = "${var.node_name}${count.index}-disk.qcow2"
+  pool  = "default"
   target = {
     format = {
       type = "qcow2"
@@ -35,7 +35,7 @@ resource "libvirt_volume" "vol_disk" {
   capacity = var.node_vol_disk_size
 
   backing_store = {
-    path   = libvirt_volume.node_base.path
+    path = libvirt_volume.node_base.path
     format = {
       type = libvirt_volume.node_base.target.format.type
     }
@@ -52,20 +52,24 @@ resource "libvirt_cloudinit_disk" "cloud_init" {
   # User-data: Configure root password, enable SSH, install packages
   # need to directly pass the values as we have a count so no variable xyz
   user_data = templatefile(
-    "${path.module}/templates/user_data.tftpl", {
-      user_name:   var.user_name, 
-      user_groups: var.user_groups,
-      user_sudo:   var.user_sudo,
-      user_key:    var.user_key,
-      timezone:    var.timezone,
-      hostname:    var.node_domain == "" ? "${var.node_name}${count.index}" : "${var.node_name}${count.index}.${var.node_domain}"
-  })
+    "${path.module}/templates/user_data.tftpl",
+    {
+      user_name : var.user_name,
+      user_groups : var.user_groups,
+      user_sudo : var.user_sudo,
+      user_key : var.user_key,
+      timezone : var.timezone,
+      hostname : var.node_domain == "" ? "${var.node_name}${count.index}" : "${var.node_name}${count.index}.${var.node_domain}"
+    }
+  )
 
   # Meta-data: Instance identification
   meta_data = templatefile(
-    "${path.module}/templates/meta_data.tftpl", {
-      hostname: var.node_domain == "" ? "${var.node_name}${count.index}" : "${var.node_name}${count.index}.${var.node_domain}"
-  })
+    "${path.module}/templates/meta_data.tftpl",
+    {
+      hostname : var.node_domain == "" ? "${var.node_name}${count.index}" : "${var.node_name}${count.index}.${var.node_domain}"
+    }
+  )
 
   # Network config: Use DHCP (default behavior)
   network_config = <<-EOF
@@ -97,8 +101,8 @@ resource "libvirt_domain" "virtual_machine" {
   vcpu   = var.node_vcpu_count
   type   = var.node_type
 
-  features = { 
-    acpi = true, 
+  features = {
+    acpi = true,
     apic = {}
   }
 
@@ -120,8 +124,8 @@ resource "libvirt_domain" "virtual_machine" {
     disks = [
       # Main system disk
       {
-        boot = { 
-          order = 1 
+        boot = {
+          order = 1
         }
         source = {
           volume = {
@@ -156,9 +160,9 @@ resource "libvirt_domain" "virtual_machine" {
     # Network interface on default network (DHCP)
     interfaces = [
       {
-        type  = "network"
-        model = { 
-          type = "virtio" 
+        type = "network"
+        model = {
+          type = "virtio"
         }
         source = {
           network = {

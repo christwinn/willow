@@ -11,7 +11,7 @@ output "virtual_machine_running" {
 }
 
 output "instructions" {
-  
+
   value = <<-EOF
     - replace * with machine (zero based) indexes
     Virtual machines ${var.node_name}* have been created!

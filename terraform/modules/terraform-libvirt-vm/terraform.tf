@@ -1,9 +1,9 @@
-terraform{
-    required_providers{
-        libvirt = {
-            source = "dmacvicar/libvirt"
-        }
+terraform {
+  required_providers {
+    libvirt = {
+      source = "dmacvicar/libvirt"
     }
+  }
 }
 
 provider "libvirt" {

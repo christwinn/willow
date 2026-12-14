@@ -1,6 +1,6 @@
 variable "region" {
   #default = "eu-central-1" # Frankfurt
-  default = "eu-west-1"    # Ireland
+  default = "eu-west-1" # Ireland
   #default = "eu-west-2"    # London
   #default = "eu-west-3"    # Paris
   #default = "eu-north-1"   # Stockholm
@@ -31,7 +31,7 @@ variable "public_ip" {
   default = false
 }
 variable "ssh_access_ip" {
-  type = string
+  type        = string
   description = "IP address that we allow SSH access from"
 }
 

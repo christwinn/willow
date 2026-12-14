@@ -9,23 +9,23 @@ variable "base_image_type" {
 }
 
 variable "node_name" {
-  type = string
+  type    = string
   default = "node"
 }
 variable "node_domain" {
-  type = string
+  type    = string
   default = ""
 }
 variable "node_count" {
-  type = number
+  type    = number
   default = 1
 }
 variable "node_start" {
-  type = bool
+  type    = bool
   default = true
 }
 variable "node_autostart" {
-  type = bool
+  type    = bool
   default = true
 }
 
