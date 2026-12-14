@@ -6,7 +6,7 @@
       # places a specific rule in the sudoers.d dir so do not need to be in wheel, wheel prompts for passwd
       sudo: "${user_sudo}" 
       ssh_authorized_keys: 
-        ${user_key}
+        - ${user_key}
     
   # Install and enable SSH server
   packages:
