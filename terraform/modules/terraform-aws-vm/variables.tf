@@ -23,18 +23,12 @@ variable "instance_type" {
   type    = string
   default = "t2.micro"
 }
-variable "cidr_block" {
-  default = "10.0.0.0/16"
+variable "subnet_id" {
+  type = string
 }
-variable "public_ip" {
-  type    = bool
-  default = false
+variable "security_group_id" {
+  type = string
 }
-variable "ssh_access_ip" {
-  type        = string
-  description = "IP address that we allow SSH access from"
-}
-
 variable "timezone" {
   default = "UTC"
 }

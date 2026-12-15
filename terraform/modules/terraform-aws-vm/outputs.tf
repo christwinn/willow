@@ -7,7 +7,3 @@ output "aws-hello" {
   value       = "Hello World"
   description = "Rhel Id"
 }
-
-output "security_group" {
-  value = aws_security_group.ports_opened.id
-}

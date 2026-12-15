@@ -13,19 +13,20 @@ output "lib-virt-ubuntu-instructions" {
 }
 */
 
-output "aws-rhel-image-id" {
+/*output "aws-rhel-image-id" {
   value = module.terraform-aws-rhel.aws-image-id
 }
 output "aws-hello" {
   value = module.terraform-aws-rhel.aws-hello
+}*/
+
+output "subnets" {
+  value = module.terraform-aws-network.subnets
 }
-output "aws-rhel-security_group" {
-  value = module.terraform-aws-rhel.security_group
+output "security_group" {
+  value = module.terraform-aws-network.security_group_id
 }
 
-output "aws-ubuntu-image-id" {
-  value = module.terraform-aws-ubuntu.aws-image-id
-}
-output "aws-ubuntu-security_group" {
-  value = module.terraform-aws-ubuntu.security_group
-}
+/*output "existing_routes" {
+  value = module.terraform-aws-network.existing
+}*/
