@@ -1,9 +1,9 @@
-- name: install unzip
+- name: Install unzip
   ansible.builtin.dnf:
     name: unzip
-    state: latest
+    state: present
 
-- name: install gpg so we can verify the signature
+- name: Install gpg so we can verify the signature
   ansible.builtin.dnf:
     name: gpg
-    state: latest
+    state: present

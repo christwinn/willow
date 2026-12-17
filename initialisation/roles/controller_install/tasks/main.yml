@@ -2,7 +2,7 @@
 - name: Include Terraform Tasks
   ansible.builtin.import_tasks:
     file: terraform.yml
-        
+
 - name: Include gh-cli Tasks
   ansible.builtin.import_tasks:
     file: gh-cli.yml

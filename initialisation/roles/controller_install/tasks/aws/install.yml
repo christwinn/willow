@@ -1,17 +1,18 @@
 # check the download signature
-- name: check the signature
-  ansible.builtin.shell:
+- name: Check the signature
+  ansible.builtin.command:
     cmd: gpg --verify /tmp/awscli.zip.sig /tmp/awscli.zip
   register: signature
 
 # install aws
-- name: extract and install aws
-  block: 
-    - name: unzipping the awscli
-      ansible.builtin.shell:
-        cmd: unzip /tmp/awscli.zip -d /tmp
-      
-    - name: running the awscli installation
-      ansible.builtin.shell:
-        cmd: /tmp/aws/install
+- name: Extract and install aws
   when: '"Good signature" in signature.stderr'
+  block:
+    - name: Unzipping the awscli
+      ansible.builtin.command:
+        cmd: unzip /tmp/awscli.zip -d /tmp
+
+    - name: Running the awscli installation
+      ansible.builtin.command:
+        cmd: /tmp/aws/install
+
