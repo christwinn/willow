@@ -19,7 +19,8 @@ Project is structured into
     
 
 2. Write the terraform. awscli was installed to hunt down ami for our use.
-   
+   branched?
+
 3. Deploy vm's and containers, 
    - We are going lightweight, minimal (zero) cost
 4. Configure vm's and containers using ansible

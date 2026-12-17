@@ -1,15 +1,15 @@
 ---
-- name: check to see of repo already exists
+- name: Check to see of repo already exists
   ansible.builtin.stat:
     path: /etc/yum.repos.d/gh-cli.repo
-  register: ghcli
+  register: controller_install_ghcli
 
-- name: add github repo
-  ansible.builtin.shell:
+- name: Add github repo
+  ansible.builtin.command:
     cmd: dnf config-manager --add-repo https://cli.github.com/packages/rpm/gh-cli.repo
-  when: ghcli.stat.exists == false
-  
-- name: install gh cli
+  when: controller_install_ghcli.stat.exists == false
+
+- name: Install gh cli
   ansible.builtin.dnf:
     name: gh
-    state: latest
+    state: present

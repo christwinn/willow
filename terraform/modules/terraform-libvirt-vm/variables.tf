@@ -62,5 +62,5 @@ variable "user_sudo" {
   default = "ALL=(ALL) NOPASSWD: ALL"
 }
 variable "user_key" {
-  default = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEbokJlaIr/WnqPof0h1ydOLGxCKEUea4zDhYETIaFW5"
+  type = string
 }

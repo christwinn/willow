@@ -1,24 +1,25 @@
 # download aws
-- name: check to see if zip file already exists
+- name: Check to see if zip file already exists
   ansible.builtin.stat:
     path: /tmp/awscli.zip
-  register: zipfile
+  register: controller_install_zipfile
 
-- name: check to see if signature of zip already exists
+- name: Check to see if signature of zip already exists
   ansible.builtin.stat:
     path: /tmp/awscli.zip.sig
-  register: sigfile
-  
-- name: awscli download
-  block: 
-    - name: download the awscli
+  register: controller_install_sigfile
+
+- name: Download awscli 
+  when: controller_install_zipfile.stat.exists == false or controller_install_sigfile.stat.exists == false
+  block:
+    - name: Download the awscli
       ansible.builtin.get_url:
         url: https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
         dest: /tmp/awscli.zip
-    
-    - name: download the sig for aswscli
+        mode: 400
+
+    - name: Download the sig for aswscli
       ansible.builtin.get_url:
         url: https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip.sig
         dest: /tmp/awscli.zip.sig
-      
-  when: zipfile.stat.exists == false or sigfile.stat.exists == false
+        mode: 400

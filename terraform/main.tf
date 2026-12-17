@@ -1,3 +1,7 @@
+variable "public_key" {
+  default = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMGWa1GwrQXmWnTJWLVNjUvXeytLvc85svln9F9CT+HL"
+}
+
 /*module "terraform-libvirt-rh" {
 
   source      = "./modules/terraform-libvirt-vm"
@@ -5,6 +9,7 @@
   node_count  = 2
   node_domain = "rhel.example.com"
   base_image  = "file:///media/iso/rhel10.qcow2"
+  user_key          = var.public_key
 
 }
 module "terraform-libvirt-ubuntu" {
@@ -14,7 +19,8 @@ module "terraform-libvirt-ubuntu" {
   node_count         = 2
   base_image         = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img"
   node_vol_disk_size = 5368709120
-
+  user_key          = var.public_key
+  
 }*/
 
 variable "my_ip" {
@@ -63,6 +69,7 @@ module "terraform-aws-rhel" {
   region            = var.aws_region
   subnet_id         = module.terraform-aws-network.subnets["16"].id
   security_group_id = module.terraform-aws-network.security_group_id
+  user_key          = var.public_key
 }
 
 module "terraform-aws-ubuntu" {
@@ -74,4 +81,5 @@ module "terraform-aws-ubuntu" {
   region            = var.aws_region
   subnet_id         = module.terraform-aws-network.subnets["32"].id
   security_group_id = module.terraform-aws-network.security_group_id
+  user_key          = var.public_key
 }
