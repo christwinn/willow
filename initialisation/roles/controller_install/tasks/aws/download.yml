@@ -16,10 +16,11 @@
       ansible.builtin.get_url:
         url: https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
         dest: /tmp/awscli.zip
-        mode: 400
+        mode: '0444'
 
     - name: Download the sig for aswscli
       ansible.builtin.get_url:
         url: https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip.sig
         dest: /tmp/awscli.zip.sig
-        mode: 400
+        mode: '0400'
+

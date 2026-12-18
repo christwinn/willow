@@ -5,32 +5,34 @@
 
 # https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?view=azure-cli-latest&pivots=dnf
 - name: Install Azure CLI
-  when: ansible_facts['distribution'] == "RedHat" and ansible_facts['distribution_major_version'] == "10"
+  when: ansible_facts['os_family'] == "RedHat" and ansible_facts['distribution_major_version'] == "10"
   block:
     - name: Check the repo file exists
       ansible.builtin.stat:
         path: /etc/yum.repos.d/microsoft-prod.repo
-      register: msrepo
+      register: controller_install_msrepo
 
     - name: Check repo exists if not install
-      when: msrepo.stat.exists == false
+      when: not controller_install_msrepo.stat.exists
       block:
-      - name: Import MS repo key
-        ansible.builtin.shell:
-          cmd: rpm --import https://packages.microsoft.com/keys/microsoft-2025.asc
+        - name: Import MS repo key
+          ansible.builtin.rpm_key:
+            state: present
+            key: https://packages.microsoft.com/keys/microsoft-2025.asc
 
-      - name: Add repo
-        ansible.builtin.shell:
-          cmd: dnf install -y https://packages.microsoft.com/config/rhel/10/packages-microsoft-prod.rpm
+        - name: Add az repo
+          ansible.builtin.dnf:
+            state: present
+            name: 'https://packages.microsoft.com/config/rhel/10/packages-microsoft-prod.rpm'
 
     - name: Install az cli
       ansible.builtin.dnf:
         name: azure-cli
         state: present
 
-- name: Unsuppoerted OS
+- name: Unsupported OS
   debug:
     msg: "Refer to:
           https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?view=azure-cli-latest&pivots=dnf
           We are setting a dev machine with RHEL 10"
-  when: ansible_facts['distribution'] != "RedHat" or ansible_facts['distribution_major_version'] != "10"
+  when: ansible_facts['os_family'] != "RedHat" or ansible_facts['distribution_major_version'] != "10"

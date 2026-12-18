@@ -1,16 +1,20 @@
 ---
-- name: Include Terraform Tasks
+- name: Terraform Tasks
   ansible.builtin.import_tasks:
     file: terraform.yml
 
-- name: Include gh-cli Tasks
+- name: Gh-cli Tasks
   ansible.builtin.import_tasks:
     file: gh-cli.yml
 
-- name: Include awscli Tasks
+- name: Awscli Tasks
   ansible.builtin.import_tasks:
     file: awscli.yml
 
-- name: Include azure Tasks
+- name: Azure CLI Tasks
   ansible.builtin.import_tasks:
     file: azure.yml
+
+- name: VSCode Tasks
+  ansible.builtin.import_tasks:
+    file: vscode.yml

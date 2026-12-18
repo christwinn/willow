@@ -3,10 +3,10 @@
 - name: Check awscli installed
   ansible.builtin.stat:
     path: /usr/local/bin/aws
-  register: aws
+  register: controller_install_aws
 
 - name: Processing aws installation
-  when: aws.stat.exists == false
+  when: not controller_install_aws.stat.exists
   block:
     - name: Install packages
       ansible.builtin.import_tasks:
@@ -23,6 +23,3 @@
     - name: Finally check the sig and install if zip is ok
       ansible.builtin.import_tasks:
         file: aws/install.yml
-
-  
-
