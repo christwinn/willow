@@ -18,22 +18,23 @@
         # Limit to 1 there appears to be the same key 4 times,
         # cutting on - and showing field 200 our lines do not have -
         # so show ! then remove lines starting with a blankk and then any all blank
-        cmd: grep '\-----BEGIN' -m 1 -A 30 /tmp/aws-install.html | cut -d '-' -f 200 | grep -v '^[[:space:]].*$' | grep -v '^$'
-      register: publickey
+        cmd: set -o pipefail && grep '\-----BEGIN' -m 1 -A 30 /tmp/aws-install.html | cut -d '-' -f 200 | grep -v '^[[:space:]].*$' | grep -v '^$'
+      changed_when: false
+      register: controller_install_publickey
 
     - name: Write the key to /tmp
       # uses the publickey
       ansible.builtin.template:
         src: awskey.pub
         dest: /tmp/aws.key
-        mode: 400
+        mode: "0600"
 
     - name: Install the key to gpg
-      ansible.builtin.shell:
+      ansible.builtin.command:
         cmd: gpg --import /tmp/aws.key
+      changed_when: false
 
   rescue:
     - name: Oh dear
       ansible.builtin.debug:
         msg: there was an issue with the public key retrieval
-

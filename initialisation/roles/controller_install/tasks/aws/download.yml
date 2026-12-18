@@ -9,17 +9,18 @@
     path: /tmp/awscli.zip.sig
   register: controller_install_sigfile
 
-- name: Download awscli 
-  when: controller_install_zipfile.stat.exists == false or controller_install_sigfile.stat.exists == false
+- name: Download awscli
+  when: not controller_install_zipfile.stat.exists or not controller_install_sigfile.stat.exists
   block:
     - name: Download the awscli
       ansible.builtin.get_url:
         url: https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
         dest: /tmp/awscli.zip
-        mode: 400
+        mode: '0444'
 
     - name: Download the sig for aswscli
       ansible.builtin.get_url:
         url: https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip.sig
         dest: /tmp/awscli.zip.sig
-        mode: 400
+        mode: '0400'
+

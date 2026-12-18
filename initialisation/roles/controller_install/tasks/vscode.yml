@@ -1,0 +1,12 @@
+---
+- name: Download the VSCode rpm
+  ansible.builtin.get_url:
+    url: 'https://update.code.visualstudio.com/latest/linux-rpm-x64/stable'
+    dest: /tmp/vscode.rpm
+    mode: '0444'
+
+- name: Install VS Code
+  # not a proper rpm but creates @commandline repository then installs 'code' package from there
+  ansible.builtin.command:
+    cmd: 'dnf install /tmp/vscode.rpm -y'
+  changed_when: false
