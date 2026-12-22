@@ -4,7 +4,7 @@ variable "public_key" {
 
 module "terraform-libvirt-rh" {
 
-  source      = "../modules/terraform-libvirt-vm"
+  source      = "../../modules/terraform-libvirt-vm"
   node_name   = "node-"
   node_count  = 4
   node_domain = "rhel.example.com"
