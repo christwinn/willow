@@ -1,17 +1,18 @@
 variable "public_key" {
-  default = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMGWa1GwrQXmWnTJWLVNjUvXeytLvc85svln9F9CT+HL"
+  default = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILepyTyiIFO9GWWZpxoWRcydSHXgbpSgsu3IoADF5oC/"
 }
 
-/*module "terraform-libvirt-rh" {
+module "terraform-libvirt-rh" {
 
-  source      = "./modules/terraform-libvirt-vm"
-  node_name   = "node"
-  node_count  = 2
+  source      = "../modules/terraform-libvirt-vm"
+  node_name   = "node-"
+  node_count  = 4
   node_domain = "rhel.example.com"
   base_image  = "file:///media/iso/rhel10.qcow2"
-  user_key          = var.public_key
+  user_key    = var.public_key
 
 }
+/*
 module "terraform-libvirt-ubuntu" {
 
   source             = "./modules/terraform-libvirt-vm"
@@ -22,7 +23,7 @@ module "terraform-libvirt-ubuntu" {
   user_key          = var.public_key
   
 }*/
-
+/*
 variable "my_ip" {
   default = "81.78.113.224/32"
 }
@@ -83,3 +84,4 @@ module "terraform-aws-ubuntu" {
   security_group_id = module.terraform-aws-network.security_group_id
   user_key          = var.public_key
 }
+*/
